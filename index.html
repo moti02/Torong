@@ -1,0 +1,51 @@
+<!doctype html><html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07070f"><title>তরঙ্গ</title>
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css"></head><body>
+<div id="bg"><i></i><i></i><i></i><i></i></div>
+<svg width="0" height="0" style="position:absolute" id="defs"></svg>
+<main>
+ <header><div><small id="hello"></small><h1>তরঙ্গ</h1></div><button class="glass round" id="open-settings" aria-label="মোড">⚙</button></header>
+ <section data-page="home">
+  <div class="chips" id="genres"></div>
+  <h2 id="heading">এখন ট্রেন্ডিং</h2><div class="cards" id="cards"></div><ul id="list"></ul>
+ </section>
+ <section data-page="search" hidden>
+  <form id="form" class="glass liquid search"><input id="q" type="search" placeholder="গান বা শিল্পী খুঁজুন"><button>খুঁজুন</button></form>
+  <ul id="results"></ul>
+ </section>
+ <section data-page="library" hidden>
+  <div class="chips" id="libtabs"><button data-lib="fav" class="on">পছন্দ</button><button data-lib="recent">সম্প্রতি</button><button data-lib="saved">অফলাইন</button></div>
+  <label class="glass pick">+ ফোন থেকে গান যোগ করুন<input id="files" type="file" accept="audio/*" multiple hidden></label>
+  <ul id="lib"></ul>
+ </section>
+ <p id="status"></p>
+</main>
+<div class="bottom">
+ <div class="glass liquid mini" id="mini" hidden><img id="mart" alt=""><div class="meta"><b id="mtitle"></b><span id="martist"></span></div><button id="mplay">▶</button><button id="mnext">⏭</button></div>
+ <nav class="glass liquid dock"><button data-nav="home" class="on">⌂<small>হোম</small></button><button data-nav="search">⌕<small>সার্চ</small></button><button data-nav="library">♫<small>লাইব্রেরি</small></button></nav>
+</div>
+<div class="sheet" id="full" hidden>
+ <button class="glass round" data-close>⌄</button>
+ <div class="stage"><img id="art" alt=""></div>
+ <canvas id="viz" width="600" height="80"></canvas>
+ <div class="row"><div class="meta"><b id="title"></b><span id="artist"></span></div><button id="like">♡</button></div>
+ <input id="seek" type="range" min="0" max="1000" value="0"><div class="row times"><span id="now">0:00</span><span id="dur">0:00</span></div>
+ <div class="glass liquid controls"><button id="shuffle">⇄</button><button id="prev">⏮</button><button id="play" class="big">▶</button><button id="next">⏭</button><button id="repeat">↻</button></div>
+</div>
+<div class="sheet" id="settings" hidden>
+ <button class="glass round" data-close>⌄</button>
+ <div class="glass panel"><h2>থিম</h2><div class="chips wrap" id="themes"></div>
+  <label>কাঁচের ঝাপসা <input id="blur" type="range" min="0" max="30" value="3"></label>
+  <label>কাঁচের বাঁক <input id="bend" type="range" min="0" max="90" value="45"></label></div>
+ <div class="glass panel"><h2>মোড</h2>
+  <label><input type="checkbox" id="car"> গাড়ি মোড (বড় বাটন)</label>
+  <label><input type="checkbox" id="still"> অ্যানিমেশন বন্ধ (ব্যাটারি সাশ্রয়)</label>
+  <label>ঘুমের টাইমার <select id="sleep"><option value="0">বন্ধ</option><option value="15">১৫ মিনিট</option><option value="30">৩০ মিনিট</option><option value="60">৬০ মিনিট</option></select></label>
+  <label>গতি <select id="speed"><option value="0.8">ধীর</option><option value="1" selected>স্বাভাবিক</option><option value="1.25">দ্রুত</option></select></label></div>
+ <div class="glass panel"><h2>সাউন্ড</h2>
+  <label><input type="checkbox" id="fx"> ইকুয়ালাইজার ও ভিজ্যুয়ালাইজার</label>
+  <div class="chips wrap" id="presets"></div><div id="bands"></div></div>
+</div>
+<script src="app.js"></script></body></html>
